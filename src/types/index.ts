@@ -74,3 +74,30 @@ export interface UsuarioSimple {
   apellido: string;
   email: string;
 }
+
+export interface Estadisticas {
+  totalPacientes: number;
+  totalMedicos: number;
+  totalCitas: number;
+  citasPendientes: number;
+  citasConfirmadas: number;
+  citasCanceladas: number;
+  citasCompletadas: number;
+  totalEspecialidades: number;
+}
+
+export interface AuditoriaItem {
+  id: number;
+  accion: string;
+  entidad: string;
+  entidadId: number | null;
+  detalle: string;
+  ipAddress: string;
+  createdAt: string;
+  usuario: {
+    id: number;
+    nombre: string;
+    apellido: string;
+    email: string;
+  } | null;
+}

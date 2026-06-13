@@ -24,7 +24,30 @@ export default function Especialidades() {
   };
 
   useEffect(() => {
-    cargarEspecialidades();
+    let activo = true;
+
+    const cargar = async () => {
+      try {
+        const data = await especialidadService.listar();
+        if (activo) {
+          setEspecialidades(data);
+        }
+      } catch {
+        if (activo) {
+          toast.error('Error al cargar especialidades');
+        }
+      } finally {
+        if (activo) {
+          setLoading(false);
+        }
+      }
+    };
+
+    cargar();
+
+    return () => {
+      activo = false;
+    };
   }, []);
 
   const handleOpenCreate = () => {

@@ -5,7 +5,7 @@ export interface MedicoRequest {
     usuarioId: number;
     numeroLicencia: string;
     telefono: string;
-    especialidades: number[];
+    especialidadIds: number[];
 }
 
 export const medicoService = {
@@ -31,6 +31,16 @@ export const medicoService = {
 
     eliminar: async (id: number): Promise<void> => {
         await api.delete(`/medicos/${id}`);
+    },
+
+    miPerfil: async (): Promise<Medico> => {
+        const response = await api.get<Medico>('/medicos/mi-perfil');
+        return response.data;
+    },
+
+    listarActivos: async (): Promise<Medico[]> => {
+        const response = await api.get<Medico[]>('/medicos/activos');
+        return response.data;
     },
 };
 

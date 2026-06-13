@@ -8,6 +8,11 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Especialidades from './pages/Especialidades';
 import Medicos from './pages/Medicos';
+import Pacientes from './pages/Pacientes';
+import Horarios from './pages/Horarios';
+import Citas from './pages/Citas';
+import Agenda from './pages/Agenda';
+import Auditoria from './pages/Auditoria';
 
 function App() {
   return (
@@ -24,10 +29,16 @@ function App() {
                 <MainLayout />
               </ProtectedRoute>
             }
-          />
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/especialidades" element={<Especialidades />} />
-          <Route path="/medicos" element={<Medicos />} />
+          >
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/especialidades" element={<Especialidades />} />
+            <Route path="/medicos" element={<Medicos />} />
+            <Route path="/pacientes" element={<Pacientes />} />
+            <Route path="/horarios" element={<Horarios />} />
+            <Route path="/citas" element={<Citas />} />
+            <Route path="/agenda" element={<Agenda />} />
+            <Route path="/auditoria" element={<Auditoria />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </AuthProvider>

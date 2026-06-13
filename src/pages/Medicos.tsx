@@ -39,7 +39,37 @@ export default function Medicos() {
   };
 
   useEffect(() => {
-    cargarDatos();
+    let activo = true;
+
+    const cargar = async () => {
+      try {
+        const [medicosData, especialidadesData, usuariosData] = await Promise.all([
+          medicoService.listar(),
+          especialidadService.listar(),
+          usuarioService.listar(),
+        ]);
+        if (activo) {
+          setMedicos(medicosData);
+          setEspecialidades(especialidadesData);
+          setUsuarios(usuariosData);
+        }
+      } catch (err){
+        console.log('ERROR:', err);
+        if (activo) {
+          toast.error('Error al cargar datos');
+        }
+      } finally {
+        if (activo) {
+          setLoading(false);
+        }
+      }
+    };
+
+    cargar();
+
+    return () => {
+      activo = false;
+    };
   }, []);
 
   const handleOpenCreate = () => {
